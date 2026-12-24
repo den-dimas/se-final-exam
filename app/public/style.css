@@ -1,0 +1,111 @@
+:root {
+  --text: #1a1f2b;
+  --muted: #555f70;
+  --line: #d5dae3;
+  --surface: #f4f6f9;
+  --accent: #1d4ed8;
+  --danger: #a11a1a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: var(--text);
+}
+
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+header, main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { font-weight: 700; text-decoration: none; }
+
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+
+nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
+
+.skip { position: absolute; left: -999rem; }
+
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: 0.5rem;
+}
+
+.filters label { display: grid; gap: 0.25rem; min-width: 0; max-width: 100%; }
+
+select, input, button {
+  font: inherit;
+  max-width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #8a93a5;
+  border-radius: 0.35rem;
+}
+
+input[type="number"] { width: 8rem; }
+
+button { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; }
+
+.htmx-indicator { visibility: hidden; color: var(--muted); }
+
+.htmx-request.htmx-indicator { visibility: visible; }
+
+.table-scroll { overflow-x: auto; margin-block: 1rem; }
+
+table { width: 100%; border-collapse: collapse; }
+
+caption { text-align: left; font-weight: 700; padding-block: 0.5rem; }
+
+th, td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+
+thead th { background: var(--surface); }
+
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.notice { padding: 0.75rem 1rem; background: var(--surface); border-left: 4px solid var(--accent); }
+
+.error { border-color: var(--danger); color: var(--danger); }
+
+.stats, .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.stats div, .cards li { border: 1px solid var(--line); border-radius: 0.5rem; padding: 1rem; }
+
+.stats dd { margin: 0; font-size: 1.75rem; font-weight: 700; }
+
+.cards a { font-weight: 700; }
+
+.chart { width: 100%; min-width: 36rem; height: auto; }
+
+.chart rect { fill: var(--accent); }
+
+.chart text { fill: var(--muted); font-size: 12px; }

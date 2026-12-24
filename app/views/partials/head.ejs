@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"refreshOnHistoryMiss":true,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"[45]..","swap":true,"error":true}]}'>
+  <title><%= title %> - TOP500 Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/htmx.min.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="/">TOP500 Explorer</a>
+    <nav aria-label="Main">
+      <% for (const feature of features) { %>
+        <a href="<%= feature.path %>"<% if (currentPath === feature.path) { %> aria-current="page"<% } %>><%= feature.title %></a>
+      <% } %>
+    </nav>
+  </header>
+  <main id="main">
+    <h1><%= title %></h1>

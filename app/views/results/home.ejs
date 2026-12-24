@@ -1,0 +1,11 @@
+<p>Explore the TOP500 supercomputer lists from June 2018 to November 2026.</p>
+<dl class="stats">
+  <% for (const [label, value] of Object.entries({ Lists: summary.lists, Systems: summary.systems, Sites: summary.sites, Countries: summary.countries })) { %>
+    <div><dt><%= label %></dt><dd><%= formatCount(value) %></dd></div>
+  <% } %>
+</dl>
+<ul class="cards">
+  <% for (const feature of features) { %>
+    <li><a href="<%= feature.path %>"><%= feature.title %></a><p><%= feature.summary %></p></li>
+  <% } %>
+</ul>

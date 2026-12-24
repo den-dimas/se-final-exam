@@ -367,3 +367,23 @@ JOIN continents AS k ON k.id = c.continent_id;
 -- Collect table statistics so searches pick good indexes.
 ANALYZE;
 ```
+
+### app/src/queries/lists.sql
+
+```sql
+-- All published lists, newest first.
+SELECT id, year, month
+FROM lists
+ORDER BY year DESC, month DESC;
+```
+
+### app/src/queries/summary.sql
+
+```sql
+-- Totals shown on the home page.
+SELECT
+  (SELECT COUNT(*) FROM lists)     AS lists,
+  (SELECT COUNT(*) FROM systems)   AS systems,
+  (SELECT COUNT(*) FROM sites)     AS sites,
+  (SELECT COUNT(*) FROM countries) AS countries;
+```

@@ -1,0 +1,8 @@
+<label><%= label %>
+  <select name="<%= name %>">
+    <% if (locals.allLabel) { %><option value=""><%= allLabel %></option><% } %>
+    <% for (const list of lists) { %>
+      <option value="<%= list.id %>"<% if (selected?.id === list.id) { %> selected<% } %>><%= listLabel(list) %></option>
+    <% } %>
+  </select>
+</label>
