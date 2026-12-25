@@ -1,0 +1,17 @@
+<% if (!continent) { %>
+  <p class="notice">Choose a continent to see its countries.</p>
+<% } else { %>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Countries">
+    <table>
+      <caption>Countries in <%= continent.name %> (<%= rows.length %>)</caption>
+      <thead>
+        <tr><th scope="col">Country</th><th scope="col">Region</th></tr>
+      </thead>
+      <tbody>
+        <% for (const row of rows) { %>
+          <tr><td><%= row.country %></td><td><%= row.region %></td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

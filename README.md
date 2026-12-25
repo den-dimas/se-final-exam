@@ -423,3 +423,23 @@ WHERE e.list_id = @listId
 GROUP BY k.id
 ORDER BY systems DESC, k.name;
 ```
+
+### app/src/queries/continents.sql
+
+```sql
+-- All continents for the drop-down list.
+SELECT id, name
+FROM continents
+ORDER BY name;
+```
+
+### app/src/queries/continent-countries.sql
+
+```sql
+-- Countries of one continent, in alphabetical order.
+SELECT c.name AS country, r.name AS region
+FROM countries AS c
+JOIN regions AS r ON r.id = c.region_id
+WHERE c.continent_id = @continentId
+ORDER BY c.name;
+```
