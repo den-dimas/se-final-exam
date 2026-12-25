@@ -3,4 +3,5 @@ module.exports = [
   require('./routes/continents'),
   require('./routes/countries'),
   require('./routes/segments'),
+  require('./routes/search'),
 ];

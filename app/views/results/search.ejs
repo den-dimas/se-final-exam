@@ -1,0 +1,19 @@
+<div class="table-scroll" tabindex="0" role="region" aria-label="Search results">
+  <table>
+    <caption>Ranks <%= min %> to <%= max %>, <%= listLabel(list) %></caption>
+    <thead>
+      <tr>
+        <th scope="col" class="num">Rank</th><th scope="col">Computer</th><th scope="col">Manufacturer</th><th scope="col">Site</th><th scope="col">Country</th>
+        <th scope="col" class="num">Cores</th><th scope="col" class="num">Rmax (PFlop/s)</th><th scope="col" class="num">Rpeak (PFlop/s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const row of rows) { %>
+        <tr>
+          <td class="num"><%= row.rank %></td><td><%= row.computer %></td><td><%= row.manufacturer %></td><td><%= row.site %></td><td><%= row.country %></td>
+          <td class="num"><%= formatCount(row.total_cores) %></td><td class="num"><%= formatPflops(row.rmax_gflops) %></td><td class="num"><%= formatPflops(row.rpeak_gflops) %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

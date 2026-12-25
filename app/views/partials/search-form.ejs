@@ -1,0 +1,5 @@
+<%- include('form-open', { action: '/search' }) %>
+  <%- include('list-select', { label: 'List', name: 'list', selected: list }) %>
+  <label>Lowest rank <input type="number" name="min" min="1" max="500" value="<%= min %>" required></label>
+  <label>Highest rank <input type="number" name="max" min="1" max="500" value="<%= max %>" required></label>
+<%- include('form-close') %>
