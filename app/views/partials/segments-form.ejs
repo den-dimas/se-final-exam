@@ -1,0 +1,4 @@
+<%- include('form-open', { action: '/segments' }) %>
+  <%- include('name-select', { label: 'Country', name: 'country', items: countries, selected: country }) %>
+  <%- include('list-select', { label: 'List', name: 'list', selected: list }) %>
+<%- include('form-close') %>

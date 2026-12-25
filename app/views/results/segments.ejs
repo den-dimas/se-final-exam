@@ -1,0 +1,19 @@
+<% if (!country) { %>
+  <p class="notice">Choose a country to see its segments.</p>
+<% } else if (rows.length === 0) { %>
+  <p class="notice"><%= country.name %> has no systems in <%= listLabel(list) %>.</p>
+<% } else { %>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Cores by segment">
+    <table>
+      <caption>Cores by segment, <%= country.name %>, <%= listLabel(list) %></caption>
+      <thead>
+        <tr><th scope="col">Segment</th><th scope="col" class="num">Systems</th><th scope="col" class="num">Total cores</th></tr>
+      </thead>
+      <tbody>
+        <% for (const row of rows) { %>
+          <tr><td><%= row.segment %></td><td class="num"><%= formatCount(row.systems) %></td><td class="num"><%= formatCount(row.total_cores) %></td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
