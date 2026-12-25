@@ -1,0 +1,13 @@
+<div class="table-scroll" tabindex="0" role="region" aria-label="Systems by continent">
+  <table>
+    <caption>Systems by continent, <%= listLabel(list) %></caption>
+    <thead>
+      <tr><th scope="col">Continent</th><th scope="col" class="num">Systems</th></tr>
+    </thead>
+    <tbody>
+      <% for (const row of rows) { %>
+        <tr><td><%= row.continent %></td><td class="num"><%= formatCount(row.systems) %></td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
