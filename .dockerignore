@@ -1,0 +1,6 @@
+*
+!app
+!db
+!data
+app/node_modules
+app/test
