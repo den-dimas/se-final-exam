@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const features = require('./features');
 const format = require('./format');
 const home = require('./routes/home');
+const systems = require('./routes/systems');
 const { HttpError } = require('./validation');
 
 const PUBLIC_DIR = path.join(__dirname, '../public');
@@ -53,6 +54,7 @@ function createApp(db) {
   app.get('/htmx.min.js', (req, res) => res.sendFile(HTMX_FILE));
   app.use(addPageRenderer);
   app.use(home(db));
+  app.use(systems(db));
   for (const feature of features) app.use(feature.route(db));
   app.use((req) => {
     throw new HttpError(404, `No page at ${req.path}.`);

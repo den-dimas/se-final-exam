@@ -10,7 +10,7 @@
     <tbody>
       <% for (const row of rows) { %>
         <tr>
-          <td class="num"><%= row.rank %></td><td><%= row.computer %></td><td><%= row.manufacturer %></td><td><%= row.site %></td><td><%= row.country %></td>
+          <td class="num"><%= row.rank %></td><td><a href="/systems/<%= row.system_id %>"><%= row.computer %></a></td><td><%= row.manufacturer %></td><td><%= row.site %></td><td><%= row.country %></td>
           <td class="num"><%= formatCount(row.total_cores) %></td><td class="num"><%= formatPflops(row.rmax_gflops) %></td><td class="num"><%= formatPflops(row.rpeak_gflops) %></td>
         </tr>
       <% } %>
