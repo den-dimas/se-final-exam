@@ -5,4 +5,5 @@ module.exports = [
   require('./routes/segments'),
   require('./routes/search'),
   require('./routes/compare'),
+  require('./routes/trends'),
 ];

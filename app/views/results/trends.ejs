@@ -1,0 +1,33 @@
+<% if (!country) { %>
+  <p class="notice">Choose a country to see how it changed over time.</p>
+<% } else { %>
+  <% for (const chart of charts) { %>
+    <h2><%= chart.heading %>, <%= country.name %></h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="<%= chart.heading %> chart">
+      <svg class="chart" viewBox="0 0 <%= chart.width %> <%= chart.height %>" role="img" aria-label="<%= chart.heading %> in each list. The table below has the same values.">
+        <line x1="0" y1="<%= chart.base %>" x2="<%= chart.width %>" y2="<%= chart.base %>" />
+        <% for (const bar of chart.bars) { %>
+          <g>
+            <title><%= bar.tooltip %></title>
+            <path d="<%= bar.path %>" />
+            <% if (bar.isLabeled) { %><text x="<%= bar.center %>" y="<%= bar.top - 6 %>" text-anchor="middle"><%= bar.text %></text><% } %>
+            <text x="<%= bar.center %>" y="<%= chart.height - 6 %>" text-anchor="middle"><%= bar.tick %></text>
+          </g>
+        <% } %>
+      </svg>
+    </div>
+  <% } %>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Values over time">
+    <table>
+      <caption>Values over time, <%= country.name %></caption>
+      <thead>
+        <tr><th scope="col">List</th><th scope="col" class="num">Systems</th><th scope="col" class="num">Total Rmax (PFlop/s)</th></tr>
+      </thead>
+      <tbody>
+        <% for (const row of rows) { %>
+          <tr><td><%= listLabel(row) %></td><td class="num"><%= formatCount(row.systems) %></td><td class="num"><%= formatPflops(row.rmax_gflops) %></td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

@@ -104,8 +104,10 @@ thead th { background: var(--surface); }
 
 .cards a { font-weight: 700; }
 
-.chart { width: 100%; min-width: 36rem; height: auto; }
+.chart { width: 100%; min-width: 45rem; height: auto; }
 
-.chart rect { fill: var(--accent); }
+.chart path { fill: var(--accent); }
+
+.chart line { stroke: var(--line); }
 
 .chart text { fill: var(--muted); font-size: 12px; }
