@@ -517,3 +517,48 @@ JOIN countries AS c ON c.id = s.country_id
 WHERE e.system_id = @systemId
 ORDER BY l.year DESC, l.month DESC;
 ```
+
+### app/src/queries/compare-new.sql
+
+```sql
+-- Systems that are in the second list but not in the first one.
+SELECT b.system_id, p.name AS computer, b.rank AS new_rank
+FROM entries AS b
+JOIN computers AS p ON p.id = b.computer_id
+WHERE b.list_id = @toId
+  AND NOT EXISTS (
+    SELECT 1 FROM entries AS a WHERE a.list_id = @fromId AND a.system_id = b.system_id
+  )
+ORDER BY b.rank;
+```
+
+### app/src/queries/compare-dropped.sql
+
+```sql
+-- Systems that are in the first list but not in the second one.
+SELECT a.system_id, p.name AS computer, a.rank AS old_rank
+FROM entries AS a
+JOIN computers AS p ON p.id = a.computer_id
+WHERE a.list_id = @fromId
+  AND NOT EXISTS (
+    SELECT 1 FROM entries AS b WHERE b.list_id = @toId AND b.system_id = a.system_id
+  )
+ORDER BY a.rank;
+```
+
+### app/src/queries/compare-moved.sql
+
+```sql
+-- Systems in both lists with a different rank. A positive change means it moved up.
+SELECT
+  b.system_id,
+  p.name             AS computer,
+  a.rank             AS old_rank,
+  b.rank             AS new_rank,
+  a.rank - b.rank    AS change
+FROM entries AS a
+JOIN entries AS b ON b.system_id = a.system_id AND b.list_id = @toId
+JOIN computers AS p ON p.id = b.computer_id
+WHERE a.list_id = @fromId AND a.rank <> b.rank
+ORDER BY b.rank;
+```

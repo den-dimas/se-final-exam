@@ -1,0 +1,8 @@
+<p>From <%= listLabel(from) %> to <%= listLabel(to) %>.</p>
+<% if (from.id === to.id) { %>
+  <p class="notice">Choose two different lists to see changes.</p>
+<% } else { %>
+  <%- include('../partials/compare-table', { heading: 'New systems', rows: added, columns: [['New rank', 'new_rank']] }) %>
+  <%- include('../partials/compare-table', { heading: 'Dropped systems', rows: dropped, columns: [['Old rank', 'old_rank']] }) %>
+  <%- include('../partials/compare-table', { heading: 'Moved systems', rows: moved, columns: [['Old rank', 'old_rank'], ['New rank', 'new_rank'], ['Change', 'change']] }) %>
+<% } %>

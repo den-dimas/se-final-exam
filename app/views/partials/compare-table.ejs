@@ -1,0 +1,18 @@
+<% if (rows.length === 0) { %>
+  <h2><%= heading %> (0)</h2>
+  <p class="notice">No systems.</p>
+<% } else { %>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="<%= heading %>">
+    <table>
+      <caption><%= heading %> (<%= rows.length %>)</caption>
+      <thead>
+        <tr><th scope="col">Computer</th><% for (const [label] of columns) { %><th scope="col" class="num"><%= label %></th><% } %></tr>
+      </thead>
+      <tbody>
+        <% for (const row of rows) { %>
+          <tr><td><a href="/systems/<%= row.system_id %>"><%= row.computer %></a></td><% for (const [, key] of columns) { %><td class="num"><%= key === 'change' && row[key] > 0 ? `+${row[key]}` : row[key] %></td><% } %></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
