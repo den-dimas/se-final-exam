@@ -20,6 +20,10 @@ test('shows the first ten ranks by default', async () => {
   assert.equal(tableRows((await app.get('/search')).body).length, 10);
 });
 
+test('rank form sends one request for each submit', async () => {
+  assert.match((await app.get('/search')).body, /hx-trigger="submit"/);
+});
+
 test('explains a swapped range', async () => {
   const { status, body } = await app.get('/search?min=20&max=10', { 'HX-Request': 'true' });
   assert.equal(status, 400);

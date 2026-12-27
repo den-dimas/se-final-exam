@@ -1,1 +1,1 @@
-<form class="filters" action="<%= action %>" method="get" hx-get="<%= action %>" hx-target="#results" hx-push-url="true" hx-trigger="submit, change" hx-sync="this:replace" hx-indicator="#loading">
+<form class="filters" action="<%= action %>" method="get" hx-get="<%= action %>" hx-target="#results" hx-push-url="true" hx-trigger="<%= locals.trigger || 'submit, change' %>" hx-sync="this:replace" hx-indicator="#loading">
