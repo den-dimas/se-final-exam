@@ -31,6 +31,7 @@ test('pages send a strict content policy and serve htmx locally', async () => {
   const { headers } = await app.get('/');
   assert.match(headers.get('content-security-policy'), /default-src 'self'/);
   assert.doesNotMatch(headers.get('content-security-policy'), /unsafe/);
+  assert.match(headers.get('content-security-policy'), /img-src 'self' data:/);
   assert.equal((await app.get('/htmx.min.js')).status, 200);
 });
 
