@@ -2,6 +2,51 @@
 
 A web application for exploring the TOP500 supercomputer lists from June 2018 to November 2026.
 
+## Run
+
+You need Docker with Compose. The database is built while the image builds.
+
+```sh
+docker-compose up
+```
+
+Then open http://localhost:3000. To use another port, set `APP_PORT`, for example `APP_PORT=8080 docker-compose up`.
+
+To run without Docker you need Node.js 24 and `sqlite3`.
+
+```sh
+cd app
+npm ci
+npm test
+npm start
+```
+
+## Pages
+
+| Page | What it shows |
+| --- | --- |
+| `/` | Totals and links |
+| `/regions` | Average peak speed by region and list |
+| `/continents` | Number of systems on each continent in one list |
+| `/countries` | Countries of one continent |
+| `/segments` | Total cores by segment for one country and list |
+| `/search` | Systems of one list between two ranks |
+| `/systems/:id` | One system across all lists |
+| `/compare` | New, dropped and moved systems between two lists |
+| `/trends` | System count and total speed of one country over time |
+
+## How it works
+
+The browser talks to an Express server, and the server reads a SQLite database. Routes check the input, files in `app/src/queries` hold the SQL, and templates only show the results. HTMX swaps the results in place. Every page also works without JavaScript.
+
+## Safety
+
+- The database is opened for reading only.
+- All values are passed to SQL as parameters.
+- Text is escaped before it is shown.
+- A strict content security policy only allows files from this site.
+- The container runs as a normal user with a read-only file system.
+
 ## E-R model
 
 ```mermaid
